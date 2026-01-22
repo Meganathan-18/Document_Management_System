@@ -1,0 +1,169 @@
+/* Container */
+.folder-docs-container {
+    padding: 32px;
+    max-width: 1000px;
+    margin: 0 auto;
+    font-family: "Inter", sans-serif;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+}
+
+/* Header */
+.folder-docs-header {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Upload Section */
+.folder-upload-section {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px dashed #cbd5e1;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 32px;
+    transition: border-color 0.2s;
+}
+
+.folder-upload-section:hover {
+    border-color: #6366f1;
+    background: #f1f5f9;
+}
+
+.folder-file-input {
+    flex: 1;
+    font-size: 14px;
+    color: #475569;
+}
+
+.folder-upload-btn {
+    padding: 10px 24px;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.folder-upload-btn:hover {
+    background: #4338ca;
+    transform: translateY(-1px);
+}
+
+/* List */
+.folder-docs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.folder-doc-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.folder-doc-item:hover {
+    border-color: #6366f1;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    transform: translateX(2px);
+}
+
+.folder-doc-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.folder-doc-name {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 500;
+    color: #1e293b;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.folder-doc-name:hover {
+    color: #4f46e5;
+    text-decoration: underline;
+}
+
+.folder-doc-menu-btn {
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    color: #64748b;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+}
+
+.folder-doc-menu-btn:hover {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+/* Context Menu */
+.folder-ctx-menu {
+    position: absolute;
+    top: 40px;
+    right: 10px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e2e8f0;
+    width: 160px;
+    z-index: 50;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.ctx-item {
+    padding: 10px 16px;
+    font-size: 14px;
+    color: #334155;
+    cursor: pointer;
+    transition: background 0.1s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ctx-item:hover {
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.ctx-item.danger {
+    color: #ef4444;
+}
+
+.ctx-item.danger:hover {
+    background: #fef2f2;
+}
+
+.folder-empty {
+    text-align: center;
+    color: #64748b;
+    padding: 40px;
+    font-size: 15px;
+}

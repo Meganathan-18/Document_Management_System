@@ -1,0 +1,21 @@
+# =====================
+# Frontend (Node / React / Vite)
+# =====================
+node_modules/
+dist/
+build/
+.env
+
+# =====================
+# Backend (Spring Boot / Java)
+# =====================
+target/
+*.jar
+.env
+
+# =====================
+# IDE & OS files
+# =====================
+.idea/
+.vscode/
+.DS_Store

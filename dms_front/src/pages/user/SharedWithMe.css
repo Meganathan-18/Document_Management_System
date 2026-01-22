@@ -1,0 +1,260 @@
+/* ❄ SHARED WITH ME – SNOW BUBBLES */
+
+.shared-page {
+  position: relative;
+  /* min-height handled by layout */
+  padding-bottom: 40px;
+}
+
+/* Background layer */
+.shared-bubble-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  height: 100%;
+}
+
+/* Falling bubbles */
+.shared-bubble-bg span {
+  position: absolute;
+  top: -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%,
+      rgba(14, 165, 233, 0.2),
+      rgba(14, 165, 233, 0.05));
+  filter: blur(2px);
+  animation: sharedSnow linear infinite;
+  opacity: 0;
+}
+
+/* Sizes & speeds */
+.shared-bubble-bg span:nth-child(1) {
+  left: 6%;
+  width: 50px;
+  height: 50px;
+  animation-duration: 10s;
+}
+
+.shared-bubble-bg span:nth-child(2) {
+  left: 15%;
+  width: 90px;
+  height: 90px;
+  animation-duration: 14s;
+}
+
+.shared-bubble-bg span:nth-child(3) {
+  left: 25%;
+  width: 130px;
+  height: 130px;
+  animation-duration: 20s;
+}
+
+.shared-bubble-bg span:nth-child(4) {
+  left: 35%;
+  width: 70px;
+  height: 70px;
+  animation-duration: 11s;
+}
+
+.shared-bubble-bg span:nth-child(5) {
+  left: 45%;
+  width: 160px;
+  height: 160px;
+  animation-duration: 26s;
+}
+
+.shared-bubble-bg span:nth-child(6) {
+  left: 55%;
+  width: 100px;
+  height: 100px;
+  animation-duration: 17s;
+}
+
+.shared-bubble-bg span:nth-child(7) {
+  left: 65%;
+  width: 60px;
+  height: 60px;
+  animation-duration: 12s;
+}
+
+.shared-bubble-bg span:nth-child(8) {
+  left: 75%;
+  width: 120px;
+  height: 120px;
+  animation-duration: 19s;
+}
+
+.shared-bubble-bg span:nth-child(9) {
+  left: 85%;
+  width: 80px;
+  height: 80px;
+  animation-duration: 15s;
+}
+
+.shared-bubble-bg span:nth-child(10) {
+  left: 92%;
+  width: 45px;
+  height: 45px;
+  animation-duration: 9s;
+}
+
+/* TOP → BOTTOM snow animation */
+@keyframes sharedSnow {
+  0% {
+    transform: translateY(-20vh) translateX(0) scale(0.9);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.85;
+  }
+
+  100% {
+    transform: translateY(120vh) translateX(30px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* ================= CONTAINER ================= */
+
+.shared-container {
+  padding: 32px;
+  max-width: 1200px;
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.shared-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.shared-empty {
+  text-align: center;
+  color: #64748b;
+  padding: 60px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  font-size: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ================= GRID SYSTEM ================= */
+
+.shared-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+/* ================= CARD ================= */
+
+.shared-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+}
+
+.shared-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -4px rgba(0, 0, 0, 0.08);
+  border-color: #6366f1;
+}
+
+/* Icon Area */
+.shared-card-icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+.shared-card-icon img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+/* Content Area */
+.shared-card-content {
+  flex: 1;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.shared-doc-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.shared-meta {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 500;
+  background: #f1f5f9;
+  padding: 2px 8px;
+  border-radius: 10px;
+  display: inline-block;
+}
+
+/* Actions */
+.shared-card-actions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  justify-content: center;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 14px;
+}
+
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #475569;
+}
+
+.btn-icon:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+  transform: translateY(-1px);
+}

@@ -1,0 +1,535 @@
+/* ===== PAGE ===== */
+.upload-page {
+  display: flex;
+  justify-content: center;
+  padding-top: 40px;
+  position: relative;
+  /* min-height handled by layout */
+}
+
+/* ===== CARD ===== */
+.upload-card {
+  width: 100%;
+  max-width: 500px;
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.upload-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ===== INPUTS ===== */
+.upload-input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  font-size: 14px;
+  transition: all 0.2s;
+  outline: none;
+  background: #f8fafc;
+}
+
+.upload-input:focus {
+  background: white;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* ===== DROP ZONE ===== */
+.upload-drop {
+  border: 2px dashed #cbd5e1;
+  border-radius: 16px;
+  padding: 40px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #f8fafc;
+  position: relative;
+}
+
+.upload-drop:hover {
+  background: #eef2ff;
+  border-color: #6366f1;
+}
+
+.drop-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.cloud-icon {
+  font-size: 48px;
+  color: #6366f1;
+  opacity: 0.8;
+}
+
+.drop-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  color: #334155;
+}
+
+.drop-or {
+  font-size: 14px;
+  color: #64748b;
+}
+
+.drop-or strong {
+  color: #4f46e5;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ===== FILE INPUT ===== */
+.file-hidden {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* ===== FILE LIST ===== */
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.file-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
+
+.file-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid;
+  text-transform: uppercase;
+}
+
+.file-meta {
+  flex: 1;
+}
+
+.file-meta p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #334155;
+}
+
+.file-meta span {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.remove-file {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ef4444;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.remove-file:hover {
+  background: #fee2e2;
+  border-color: #fecaca;
+}
+
+/* ===== BUTTON ===== */
+.upload-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  background: #4f46e5;
+  /* Primary */
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 16px;
+  transition: all 0.2s;
+  box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.3);
+}
+
+.upload-btn:hover {
+  background: #4338ca;
+  transform: translateY(-1px);
+}
+
+.upload-btn:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ❄ BACKGROUND BUBBLES (Subtle) */
+.upload-bubble-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.upload-bubble-bg span {
+  position: absolute;
+  top: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%,
+      rgba(99, 102, 241, 0.2),
+      rgba(99, 102, 241, 0.05));
+  filter: blur(2px);
+  animation: uploadSnow linear infinite;
+  opacity: 0;
+}
+
+/* reuse animation details but adjusted for "Snow" name if needed, or define new one */
+/* sizes & speeds */
+.upload-bubble-bg span:nth-child(1) {
+  left: 5%;
+  width: 40px;
+  height: 40px;
+  animation-duration: 9s;
+}
+
+.upload-bubble-bg span:nth-child(2) {
+  left: 15%;
+  width: 70px;
+  height: 70px;
+  animation-duration: 14s;
+}
+
+.upload-bubble-bg span:nth-child(3) {
+  left: 85%;
+  width: 110px;
+  height: 110px;
+  animation-duration: 24s;
+}
+
+.upload-bubble-bg span:nth-child(4) {
+  left: 35%;
+  width: 55px;
+  height: 55px;
+  animation-duration: 11s;
+}
+
+.upload-bubble-bg span:nth-child(5) {
+  left: 95%;
+  width: 60px;
+  height: 60px;
+  animation-duration: 18s;
+}
+
+@keyframes uploadSnow {
+  0% {
+    transform: translateY(0) scale(0.9);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.6;
+  }
+
+  80% {
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: translateY(-800px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+
+/* ===== CARD ===== */
+.upload-card {
+  width: 440px;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 22px;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.upload-title {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+/* ===== INPUTS ===== */
+.upload-input {
+  width: 90%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+/* ===== DROP ZONE (FIXED UI) ===== */
+.upload-drop {
+  border: 2px dashed #cbd5f5;
+  border-radius: 16px;
+  padding: 36px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.25s ease;
+  background: #ffffff;
+  position: relative;
+}
+
+.upload-drop:hover {
+  background: #f8fafc;
+  border-color: #a5b4fc;
+}
+
+.drop-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.cloud-icon {
+  font-size: 36px;
+  opacity: 0.6;
+}
+
+.drop-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+  color: #0f172a;
+}
+
+.drop-or {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.drop-or strong {
+  color: #4f46e5;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ===== FILE INPUT ===== */
+.file-hidden {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* ===== FILE LIST ===== */
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.file-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.file-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid;
+}
+
+.file-meta {
+  flex: 1;
+}
+
+.file-meta p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.file-meta span {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.remove-file {
+  background: none;
+  border: none;
+  color: #ef4444;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* ===== BUTTON ===== */
+.upload-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  background: #1e1e27;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+/* ❄ BACKGROUND BUBBLES / SNOW */
+.upload-page {
+  position: relative;
+  overflow: hidden;
+}
+
+.upload-bubble-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.upload-bubble-bg span {
+  position: absolute;
+  top: -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%,
+      rgba(99, 102, 241, 0.45),
+      rgba(99, 102, 241, 0.15));
+  filter: blur(1px);
+  animation: uploadSnow linear infinite;
+}
+
+/* sizes & speeds */
+.upload-bubble-bg span:nth-child(1) {
+  left: 5%;
+  width: 40px;
+  height: 40px;
+  animation-duration: 9s;
+}
+
+.upload-bubble-bg span:nth-child(2) {
+  left: 15%;
+  width: 70px;
+  height: 70px;
+  animation-duration: 14s;
+}
+
+.upload-bubble-bg span:nth-child(3) {
+  left: 25%;
+  width: 110px;
+  height: 110px;
+  animation-duration: 24s;
+}
+
+.upload-bubble-bg span:nth-child(4) {
+  left: 35%;
+  width: 55px;
+  height: 55px;
+  animation-duration: 11s;
+}
+
+.upload-bubble-bg span:nth-child(5) {
+  left: 45%;
+  width: 140px;
+  height: 140px;
+  animation-duration: 30s;
+}
+
+.upload-bubble-bg span:nth-child(6) {
+  left: 55%;
+  width: 85px;
+  height: 85px;
+  animation-duration: 18s;
+}
+
+.upload-bubble-bg span:nth-child(7) {
+  left: 65%;
+  width: 45px;
+  height: 45px;
+  animation-duration: 10s;
+}
+
+.upload-bubble-bg span:nth-child(8) {
+  left: 75%;
+  width: 120px;
+  height: 120px;
+  animation-duration: 26s;
+}
+
+.upload-bubble-bg span:nth-child(9) {
+  left: 85%;
+  width: 65px;
+  height: 65px;
+  animation-duration: 15s;
+}
+
+.upload-bubble-bg span:nth-child(10) {
+  left: 95%;
+  width: 35px;
+  height: 35px;
+  animation-duration: 8s;
+}
+
+/* animation */
+@keyframes uploadSnow {
+  0% {
+    transform: translateY(-20vh) translateX(0) scale(0.9);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.85;
+  }
+
+  100% {
+    transform: translateY(120vh) translateX(30px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* ensure card stays above bubbles */
+.upload-card {
+  position: relative;
+  z-index: 1;
+}
